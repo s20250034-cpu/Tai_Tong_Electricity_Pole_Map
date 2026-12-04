@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>大棠村電線杆和植被風險</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="storymap.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="title-block">
+      <h1>大棠村電線杆和植被風險</h1>
+      <button type="button" id="pilot-map-open" class="pilot-map-btn">飛手地圖</button>
+    </div>
+    <nav class="tabs" aria-label="頁面">
+      <button type="button" class="tab spread active" data-tab="spread">分布</button>
+      <button type="button" class="tab problem" data-tab="problem">有問題</button>
+      <button type="button" class="tab layer-tab" data-tab="layers">圖層</button>
+      <button type="button" class="tab notes" data-tab="notes">說明</button>
+    </nav>
+  </header>
+  <main class="board">
+    <aside class="panel left" id="left">
+      <p class="loading">正在讀取圖層…</p>
+    </aside>
+    <section class="map-frame" aria-label="大棠村地圖">
+      <p class="map-title" id="map-title">大棠村</p>
+      <div id="map"></div>
+      <div id="street-dock" class="street-dock">
+        <div class="street-dock-bar">
+          <button type="button" id="street-return" hidden>返回地圖</button>
+          <span id="street-dock-title">街景 360</span>
+          <button type="button" id="street-back">後退</button>
+          <button type="button" id="street-forward">前進</button>
+        </div>
+        <div id="street-dock-view"></div>
+        <p id="street-dock-note">正在打開街景 360…</p>
+      </div>
+    </section>
+    <aside class="panel right" id="right">
+      <p class="loading">正在整理有問題的電線杆…</p>
+    </aside>
+  </main>
+  <div id="street-view" class="street-view" hidden>
+    <div class="street-card" role="dialog" aria-modal="true" aria-labelledby="street-title">
+      <header>
+        <h2 id="street-title">電線杆實景</h2>
+        <button type="button" id="street-close">關閉</button>
+      </header>
+      <div id="street-pano"></div>
+      <p id="street-note"></p>
+    </div>
+  </div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/proj4@2.11.0/dist/proj4.js"></script>
+  <script src="data/story.js"></script>
+  <script src="data/panos.js"></script>
+  <script src="storymap.js"></script>
+</body>
+</html>
