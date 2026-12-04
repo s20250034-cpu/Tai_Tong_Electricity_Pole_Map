@@ -49,9 +49,10 @@ html, body {
 .title-block {
   display: flex;
   align-items: flex-end;
+  justify-content: flex-end;
   min-width: 0;
   height: 42px;
-  padding-bottom: 4px;
+  padding: 0 14px 4px 8px;
 }
 
 .header-actions {
@@ -86,6 +87,9 @@ h1 {
   border-radius: 3px 3px 0 0;
   background: #1d6070;
   color: #fff;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
   line-height: 28px;
   white-space: nowrap;
   flex: 0 0 auto;
