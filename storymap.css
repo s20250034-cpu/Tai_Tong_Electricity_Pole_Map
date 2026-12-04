@@ -38,17 +38,30 @@ html, body {
 
 
 .topbar {
-  display: flex;
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr) 300px;
   align-items: flex-end;
   height: 46px;
   padding: 0 10px;
+  gap: 10px;
 }
 
 .title-block {
   display: flex;
-  align-items: baseline;
-  gap: 14px;
+  align-items: flex-end;
   min-width: 0;
+  height: 42px;
+  padding-bottom: 4px;
+}
+
+.header-actions {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  gap: 18px;
+  min-width: 0;
+  height: 42px;
+  padding-left: 148px;
 }
 
 h1 {
@@ -66,7 +79,7 @@ h1 {
 
 .pilot-map-btn {
   height: 28px;
-  margin: 0 0 2px 16px;
+  margin: 0;
   padding: 0 14px;
   border: 0;
   border-radius: 3px 3px 0 0;
@@ -157,7 +170,7 @@ h1 {
 
 .board {
   display: grid;
-  grid-template-columns: 230px 1fr 300px;
+  grid-template-columns: 300px minmax(0, 1fr) 300px;
   gap: 10px;
   height: calc(100% - 56px);
   padding: 0 10px 10px;
@@ -212,10 +225,68 @@ h1 {
   clip-path: polygon(50% 100%, 0 0, 100% 0);
 }
 
-ul.layers { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--line); }
-ul.layers li { font-size: 17px; }
-ul.layers label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
-ul.layers input { accent-color: #2d8aa8; }
+.panel.left {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 16px 18px 18px;
+}
+
+.panel.left h2 {
+  flex: 0 0 auto;
+  font-size: 18px;
+}
+
+.panel.left .legend {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.panel.left .legend li {
+  margin: 0;
+  font-size: 17px;
+}
+
+.panel.left ul.layers {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 0;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.panel.left ul.layers li {
+  margin: 0;
+  font-size: 18px;
+}
+
+.panel.left ul.layers label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.panel.left ul.layers input {
+  width: 18px;
+  height: 18px;
+  accent-color: #2d8aa8;
+}
+
+.panel.left ul.layers li {
+  margin: 0;
+  font-size: 18px;
+}
+
+.panel.left ul.layers input {
+  width: 18px;
+  height: 18px;
+}
 
 .back-list,
 #pole-back {
