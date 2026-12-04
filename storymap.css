@@ -73,7 +73,12 @@ h1 {
   background: #1d6070;
   color: #fff;
   line-height: 28px;
+  white-space: nowrap;
   cursor: pointer;
+}
+
+.pilot-map-label {
+  cursor: default;
 }
 
 .pilot-map-btn.is-on {
@@ -208,6 +213,7 @@ h1 {
 }
 
 ul.layers { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--line); }
+ul.layers li { font-size: 17px; }
 ul.layers label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
 ul.layers input { accent-color: #2d8aa8; }
 

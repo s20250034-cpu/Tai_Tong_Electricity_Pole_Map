@@ -145,9 +145,9 @@
         <li><label><input type="checkbox" data-layer="towers" checked>大電塔</label></li>
         <li><label><input type="checkbox" data-layer="slopes">已登記斜坡</label></li>
         <li><label><input type="checkbox" data-layer="landslides">山泥傾瀉</label></li>
-        <li><label><input type="checkbox" data-layer="bbq">大棠燒烤場</label></li>
+        <li><label><input type="checkbox" data-layer="bbq">香港郊野燒烤場</label></li>
         <li><label><input type="checkbox" data-layer="veb">鄰近鄉村範圍</label></li>
-        <li><label><input type="checkbox" data-layer="landuse">2021 土地利用</label></li>
+        <li><label><input type="checkbox" data-layer="landuse">2026 土地利用</label></li>
         <li><label><input type="checkbox" data-layer="labels" checked>中文地名</label></li>
         <li><label><input type="checkbox" data-layer="imagery">衛星底圖</label></li>
       </ul>
