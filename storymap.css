@@ -38,16 +38,18 @@ html, body {
 
 
 .topbar {
-  display: flex;
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr) 300px;
   align-items: flex-end;
   height: 46px;
   padding: 0 10px;
+  column-gap: 10px;
 }
 
 .title-block {
   display: flex;
   align-items: flex-end;
-  flex: 0 0 auto;
+  min-width: 0;
   height: 42px;
   padding-bottom: 4px;
 }
@@ -57,7 +59,10 @@ html, body {
   align-items: flex-end;
   gap: 12px;
   height: 42px;
-  margin-left: 28px;
+  min-width: 0;
+  margin-left: 0;
+  padding: 0 12px;
+  overflow: hidden;
 }
 
 h1 {
@@ -83,6 +88,7 @@ h1 {
   color: #fff;
   line-height: 28px;
   white-space: nowrap;
+  flex: 0 0 auto;
   cursor: pointer;
 }
 
