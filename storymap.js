@@ -1277,6 +1277,7 @@
         map.removeLayer(pilotPlants);
       }
       document.getElementById("pilot-map-open").classList.remove("is-on");
+      document.getElementById("story-map-open").classList.add("is-on");
       refreshLegend();
       syncPilotPoleStyles();
       setPilotTooltips(true);
@@ -1290,6 +1291,7 @@
       setStreetFull(false);
       pilotOn = true;
       document.getElementById("pilot-map-open").classList.add("is-on");
+      document.getElementById("story-map-open").classList.remove("is-on");
       setLegend(true);
       pilotFogPane.style.display = "";
       if (map.hasLayer(towers)) {
@@ -1460,10 +1462,14 @@
       }
     });
 
-    document.getElementById("pilot-map-open").addEventListener("click", () => {
+    document.getElementById("story-map-open").addEventListener("click", () => {
       if (pilotOn) {
-        showTab(currentTab);
-      } else {
+        showTab("spread");
+      }
+    });
+
+    document.getElementById("pilot-map-open").addEventListener("click", () => {
+      if (!pilotOn) {
         enterPilot();
       }
     });
