@@ -154,6 +154,12 @@
     `;
 
     const map = L.map("map", { zoomControl: true }).setView([story.center.lat, story.center.lng], 16);
+    map.createPane("landuse");
+    const landusePane = map.getPane("landuse");
+    landusePane.style.zIndex = "210";
+    landusePane.style.pointerEvents = "none";
+    map.createPane("places");
+    map.getPane("places").style.zIndex = "230";
     const basemap = L.tileLayer("https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/{z}/{x}/{y}.png", {
       maxZoom: 20,
       attribution: "地圖：地政總署",
@@ -164,12 +170,70 @@
     });
     const labels = L.tileLayer("https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/label/hk/tc/WGS84/{z}/{x}/{y}.png", {
       maxZoom: 20,
+      pane: "places",
       attribution: "地名：地政總署",
     }).addTo(map);
-    const landuse = L.tileLayer.wms(
-      "https://portal.csdi.gov.hk/server/services/common/pland_rcd_1634024370851_27769/MapServer/WMSServer",
-      { layers: "LUM_end2021", format: "image/png", transparent: true, version: "1.1.1", opacity: 0.55 },
-    );
+    const landuse = L.layerGroup();
+    let landuseOverlay = null;
+    let landuseToken = 0;
+    let landuseTimer = 0;
+    function refreshLanduse(attempt) {
+      if (!map.hasLayer(landuse)) {
+        return;
+      }
+      if (!attempt) {
+        landuseToken += 1;
+      }
+      const token = landuseToken;
+      const size = map.getSize();
+      if (size.x < 2 || size.y < 2) {
+        return;
+      }
+      const bounds = map.getBounds();
+      const nw = map.options.crs.project(bounds.getNorthWest());
+      const se = map.options.crs.project(bounds.getSouthEast());
+      const ratio = Math.min(2, window.devicePixelRatio || 1);
+      const scale = Math.min(1, 1800 / (size.x * ratio), 1800 / (size.y * ratio));
+      const width = Math.max(1, Math.round(size.x * ratio * scale));
+      const height = Math.max(1, Math.round(size.y * ratio * scale));
+      const bbox = [nw.x, se.y, se.x, nw.y].map((n) => n.toFixed(2)).join(",");
+      const url = "https://portal.csdi.gov.hk/server/rest/services/common/pland_rcd_1634024370851_27769/MapServer/export"
+        + `?bbox=${bbox}&bboxSR=3857&imageSR=3857&size=${width},${height}`
+        + "&format=png32&transparent=true&layers=show:0&dpi=96&f=image";
+      const img = new Image();
+      img.onload = () => {
+        if (token !== landuseToken || !map.hasLayer(landuse)) {
+          return;
+        }
+        const next = L.imageOverlay(url, bounds, {
+          opacity: 0.55,
+          interactive: false,
+          pane: "landuse",
+          className: "landuse-sheet",
+        });
+        next.addTo(landuse);
+        if (landuseOverlay) {
+          landuse.removeLayer(landuseOverlay);
+        }
+        landuseOverlay = next;
+      };
+      img.onerror = () => {
+        if (token !== landuseToken || !map.hasLayer(landuse)) {
+          return;
+        }
+        if (attempt < 2) {
+          window.setTimeout(() => refreshLanduse(attempt + 1), 600);
+        }
+      };
+      img.src = url;
+    }
+    map.on("moveend", () => {
+      if (!map.hasLayer(landuse)) {
+        return;
+      }
+      window.clearTimeout(landuseTimer);
+      landuseTimer = window.setTimeout(() => refreshLanduse(0), 80);
+    });
 
     const slopes = L.geoJSON(story.slopes, {
       style: { color: "#c9842a", weight: 1, fillColor: "#e2a15a", fillOpacity: 0.25 },
@@ -320,12 +384,29 @@
             basemap.bringToBack();
           }
         }
+      } else if (key === "landuse") {
+        if (visible) {
+          if (!map.hasLayer(landuse)) {
+            landuse.addTo(map);
+          }
+          refreshLanduse(0);
+        } else {
+          window.clearTimeout(landuseTimer);
+          landuseToken += 1;
+          if (landuseOverlay) {
+            landuse.removeLayer(landuseOverlay);
+            landuseOverlay = null;
+          }
+          if (map.hasLayer(landuse)) {
+            map.removeLayer(landuse);
+          }
+        }
       } else if (visible && !map.hasLayer(layer)) {
         layer.addTo(map);
         if (key === "landslides" || key === "houses") {
           poles.bringToFront();
         }
-        if (key === "landuse" || key === "labels") {
+        if (key === "labels") {
           labels.bringToFront();
         }
       } else if (!visible && map.hasLayer(layer)) {
